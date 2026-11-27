@@ -2,7 +2,7 @@
 
 为百度和 Google 的桌面端网页搜索结果提供可自定义的卡片布局。基于 Chrome Manifest V3，使用原生 JavaScript、CSS 和 HTML，无第三方运行时依赖。
 
-当前版本：**0.2.6**。历史更新见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本：**0.2.7**。历史更新见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 功能
 
@@ -87,7 +87,7 @@ PUPPETEER_EXECUTABLE_PATH=/path/to/chrome npm test
 pwsh -File ./build.ps1
 ~~~
 
-默认在仓库的父目录生成 search-cards-0.2.6.zip 和 search-cards-0.2.6-source.zip。可通过 -OutputDirectory 指定输出目录。运行包只包含 16 个必要文件；源码包额外包含测试、截图、说明和打包脚本。
+默认在仓库的父目录生成 search-cards-0.2.7.zip 和 search-cards-0.2.7-source.zip。可通过 -OutputDirectory 指定输出目录。运行包只包含 16 个必要文件；源码包额外包含测试、截图、说明和打包脚本。
 
 ## 隐私与权限
 
