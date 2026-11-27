@@ -38,13 +38,26 @@
         <div class="card-heading">
           <div><h2 class="section-label">卡片外观</h2><p class="section-hint">中性底色、细边框与底部微阴影</p></div>
         </div>
-        <div class="preview" id="preview" aria-label="卡片外观预览">
-          <div class="preview-card">
-            <span class="preview-source"><span class="preview-dot" aria-hidden="true"></span>example.com · 网页搜索</span>
-            <h2>更清晰的搜索，从一张卡片开始</h2>
-            <p>保留原始结果，自定义你的阅读节奏。</p>
-            <span class="preview-meta">来源 · 标题 · 摘要</span>
-          </div>
+        <div class="preview" id="preview" aria-label="搜索结果卡片样式示例">
+          <article class="preview-card" aria-label="带配图的搜索结果示例">
+            <div class="preview-media" aria-hidden="true">
+              <svg viewBox="0 0 72 92" fill="none" focusable="false">
+                <rect width="72" height="92" rx="8" fill="#DCE8DF"/>
+                <circle cx="54" cy="20" r="10" fill="#F4E6B8"/>
+                <path d="M0 44C17 32 34 40 45 47C54 53 64 47 72 42V92H0V44Z" fill="#A8BFA5"/>
+                <path d="M0 65C20 45 42 55 72 66V92H0V65Z" fill="#6C927B"/>
+                <path d="M45 54C25 67 55 72 36 92H62C75 70 39 69 51 54H45Z" fill="#ECE2C9"/>
+                <path d="M16 49V70" stroke="#526D5A" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="16" cy="43" r="12" fill="#537C65"/>
+                <circle cx="13" cy="38" r="8" fill="#638E71"/>
+              </svg>
+            </div>
+            <div class="preview-copy">
+              <div class="preview-source"><span class="preview-site">城市指南</span><span class="preview-url">example.com/parks</span></div>
+              <h3 class="preview-title">城市公园步行路线与出行指南</h3>
+              <p class="preview-snippet">路线长度、沿途风景与交通方式，帮你安排周末的公园散步。</p>
+            </div>
+          </article>
         </div>
         <div class="presets" aria-label="外观预设">
           <button type="button" data-preset="clean" aria-pressed="false">清爽</button>

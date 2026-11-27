@@ -22,16 +22,16 @@
     const s = model.engines[engine];
     const p = S.paletteFor(s.cardColor);
     const preview = $('preview');
+    const styles = S.variables(s);
     const variables = {
-      background: s.background, card: S.variables(s)['--sce-card-fill'], accent: s.accent, text: p.text, muted: p.muted,
+      background: s.background, card: styles['--sce-card-fill'], accent: s.accent, text: p.text, muted: p.muted,
       border: p.border, radius: `${Math.min(s.radius, 18)}px`,
-      shadow: s.shadow === 'soft' ? '0 1px 2px rgba(0,0,0,.05), inset 0 1px 0 rgba(0,0,0,.045)' : 'none',
-      band: s.titleBand ? p.band : 'transparent'
+      shadow: styles['--sce-shadow'], band: s.titleBand ? p.band : 'transparent',
+      'title-padding': s.titleBand ? '5px 7px' : '0',
+      'title-size': `${Math.max(16, s.titleSize * .9)}px`, 'font-size': `${Math.max(13, s.fontSize * .86)}px`,
+      padding: `${s.padding * .65}px`
     };
     for (const [key, value] of Object.entries(variables)) preview.style.setProperty(`--preview-${key}`, value);
-    preview.querySelector('h2').style.fontSize = `${Math.max(16, s.titleSize * .9)}px`;
-    preview.querySelector('p').style.fontSize = `${Math.max(13, s.fontSize * .86)}px`;
-    preview.querySelector('.preview-card').style.padding = `${s.padding * .65}px`;
     $('gradient-color-field').hidden = s.cardStyle !== 'gradient';
     document.querySelectorAll('[data-preset]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.preset === (s.cardStyle === 'gradient' ? 'gradient' : p.dark ? 'night' : 'clean'))));
     for (const key of numericKeys) $(`${key}-value`).textContent = `${s[key]}px`;
