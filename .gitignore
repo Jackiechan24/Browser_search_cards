@@ -1,0 +1,9 @@
+node_modules/
+*.log
+*.zip
+/test-results/
+/artifacts/
+/captures/
+/.tmp/
+.DS_Store
+Thumbs.db

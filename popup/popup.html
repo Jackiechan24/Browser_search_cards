@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>搜索卡片 · Search Cards</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="../shared/settings.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="../icons/48.png" width="36" height="36" alt="">
+      <div>
+        <h1>搜索卡片</h1>
+        <p><span id="build-version"></span><span id="save-status" role="status" aria-live="polite"></span></p>
+      </div>
+    </div>
+    <label class="switch master-switch"><input id="master-enabled" type="checkbox" aria-label="启用搜索卡片"><span></span></label>
+  </header>
+  <main>
+    <section class="settings-card context-card">
+      <div class="card-heading">
+        <div><h2 class="section-label">作用范围</h2><p class="section-hint">按搜索引擎分别保存外观设置</p></div>
+      </div>
+      <div class="engine-tabs" role="tablist" aria-label="搜索引擎设置">
+        <button id="tab-baidu" type="button" role="tab" aria-controls="engine-panel" data-engine="baidu" aria-selected="true"><img class="engine-logo" src="../icons/baidu.png" width="16" height="16" alt="">百度</button>
+        <button id="tab-google" type="button" role="tab" aria-controls="engine-panel" data-engine="google" aria-selected="false"><img class="engine-logo" src="../icons/google.png" width="16" height="16" alt="">Google</button>
+      </div>
+      <p id="page-status" class="page-status" role="status">正在读取当前页面…</p>
+      <div class="engine-enable"><label for="engine-enabled">在<span id="engine-label">百度</span>启用</label><label class="switch"><input id="engine-enabled" type="checkbox" aria-label="在当前引擎启用"><span></span></label></div>
+    </section>
+    <div id="conflict" class="notice" hidden>检测到 AC-baidu。请先在油猴中停用旧脚本，再刷新搜索页面。</div>
+    <div id="compat-notice" class="notice" hidden>卡片排版已暂停，请刷新页面后重试。</div>
+    <div id="engine-panel" role="tabpanel" aria-labelledby="tab-baidu">
+      <section class="settings-card appearance-card">
+        <div class="card-heading">
+          <div><h2 class="section-label">卡片外观</h2><p class="section-hint">中性底色、细边框与底部微阴影</p></div>
+        </div>
+        <div class="preview" id="preview" aria-label="卡片外观预览">
+          <div class="preview-card">
+            <span class="preview-source"><span class="preview-dot" aria-hidden="true"></span>example.com · 网页搜索</span>
+            <h2>更清晰的搜索，从一张卡片开始</h2>
+            <p>保留原始结果，自定义你的阅读节奏。</p>
+            <span class="preview-meta">来源 · 标题 · 摘要</span>
+          </div>
+        </div>
+        <div class="presets" aria-label="外观预设">
+          <button type="button" data-preset="clean" aria-pressed="false">清爽</button>
+          <button type="button" data-preset="gradient" aria-pressed="false">渐变</button>
+          <button type="button" data-preset="night" aria-pressed="false">深色</button>
+        </div>
+      </section>
+      <section class="settings-card">
+        <div class="card-heading">
+          <div><h2 class="section-label">布局与间距</h2><p class="section-hint">控制结果区宽度与卡片密度</p></div>
+        </div>
+        <div class="field"><span class="field-label" id="layout-label">结果布局</span><div class="segmented" id="layout" role="group" aria-labelledby="layout-label" data-value="single"><button type="button" data-value="single" aria-pressed="true">单列居中</button><button type="button" data-value="double" aria-pressed="false">双列居中</button></div></div>
+        <div class="range-field"><label for="width">内容宽度 <output for="width" id="width-value"></output></label><input id="width" type="range" min="640" max="1600" step="20"></div>
+        <div class="range-pair">
+          <div class="range-field"><label for="gap">卡片间距 <output for="gap" id="gap-value"></output></label><input id="gap" type="range" min="8" max="48" step="1"></div>
+          <div class="range-field"><label for="padding">卡片内边距 <output for="padding" id="padding-value"></output></label><input id="padding" type="range" min="12" max="36" step="1"></div>
+        </div>
+        <div class="range-field"><label for="radius">圆角大小 <output for="radius" id="radius-value"></output></label><input id="radius" type="range" min="0" max="28" step="1"></div>
+      </section>
+      <section class="settings-card">
+        <div class="card-heading">
+          <div><h2 class="section-label">文字与配色</h2><p class="section-hint">默认中性色板 · 深色请用「深色」预设</p></div>
+        </div>
+        <div class="range-pair">
+          <div class="range-field"><label for="fontSize">正文字号 <output for="fontSize" id="fontSize-value"></output></label><input id="fontSize" type="range" min="13" max="20" step="1"></div>
+          <div class="range-field"><label for="titleSize">标题字号 <output for="titleSize" id="titleSize-value"></output></label><input id="titleSize" type="range" min="16" max="26" step="1"></div>
+        </div>
+        <div class="colors">
+          <label>页面背景<input id="background" type="color" aria-label="页面背景颜色"></label><label>卡片背景<input id="cardColor" type="color" aria-label="卡片背景颜色"></label><label>标题颜色<input id="accent" type="color" aria-label="标题颜色"></label><label id="gradient-color-field" hidden>渐变终色<input id="gradientEnd" type="color" aria-label="渐变结束颜色"></label>
+        </div>
+      </section>
+      <section class="settings-card">
+        <div class="card-heading">
+          <div><h2 class="section-label">阅读选项</h2><p class="section-hint">按需减少页面干扰</p></div>
+        </div>
+        <div class="field"><span class="field-label" id="shadow-label">卡片阴影</span><div class="segmented" id="shadow" role="group" aria-labelledby="shadow-label" data-value="soft"><button type="button" data-value="soft" aria-pressed="true">轻柔阴影</button><button type="button" data-value="none" aria-pressed="false">无阴影</button></div></div>
+        <div class="check-list">
+          <label><span>标题底纹<small>突出每条结果的标题</small></span><span class="switch"><input type="checkbox" id="titleBand" aria-label="标题底纹"><span></span></span></label>
+          <label><span>隐藏右侧栏<small>让搜索结果更专注</small></span><span class="switch"><input type="checkbox" id="hideSidebar" aria-label="隐藏右侧栏"><span></span></span></label>
+          <label><span>隐藏 AI 摘要<small>只保留其他搜索结果</small></span><span class="switch"><input type="checkbox" id="hideAI" aria-label="隐藏 AI 摘要"><span></span></span></label>
+        </div>
+      </section>
+    </div>
+    <footer class="footer">
+      <button type="button" id="reset" class="reset-button">恢复当前引擎默认</button>
+      <p class="footer-note">设置仅保存在浏览器 · 不上传任何数据</p>
+    </footer>
+  </main>
+</body>
+</html>

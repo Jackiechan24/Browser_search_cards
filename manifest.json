@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "搜索卡片 · Search Cards",
+  "version": "0.2.5",
+  "description": "自定义百度和 Google 网页搜索结果的卡片布局、宽度、间距、字体和配色。所有设置保存在本地。",
+  "minimum_chrome_version": "111",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "action": {
+    "default_title": "搜索卡片 · 自定义结果展示",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.baidu.com/*",
+        "https://www1.baidu.com/*",
+        "https://ipv6.baidu.com/*",
+        "https://www.google.com/*",
+        "https://www.google.com.hk/*",
+        "https://www.google.com.tw/*",
+        "https://www.google.co.jp/*",
+        "https://www.google.co.uk/*",
+        "https://www.google.com.sg/*",
+        "https://www.google.com.au/*",
+        "https://www.google.ca/*",
+        "https://www.google.de/*",
+        "https://www.google.fr/*",
+        "https://www.google.es/*",
+        "https://www.google.it/*",
+        "https://www.google.nl/*",
+        "https://www.google.co.in/*",
+        "https://www.google.co.kr/*",
+        "https://www.google.com.br/*"
+      ],
+      "css": [
+        "content/content.css"
+      ],
+      "js": [
+        "shared/settings.js",
+        "content/adapters.js",
+        "content/content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtS2yxRqvaTXgtb0JdMN2K1fN0BFJiOQur9l6Ha66PcoOBQvCf4E53DD2gsBUeiUvxGUEK/VX9PvBCq62OFL7HIp9pqU/2gVit2CImThECCLhpW5WiS0k2MEWpNuZE+5fqwhwVzh6Wo1SNQ26lNCR9oqQqFOXa/RIN5wT+O3mG9pari3h55v+IjGLYLW4ft2atTDxyP0PZ6OV+KZM4PZMhm+jNZSlZpZqtEWENeX+LjkWJXM37/teKvbEnWlulnbjAGpHepQzCFpsl1BZmaMftNaYUW5k9OMGWYC7u0SGsje1U9LPvimvn3fPVCOZihIeTG//40iNbZAwPzpfqGoF3wIDAQAB"
+}
