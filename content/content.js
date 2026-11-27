@@ -285,12 +285,43 @@
     const resultBox = found.root.getBoundingClientRect();
     const resultWidth = resultBox.width + 'px';
     alignHeader(found, set, resultBox);
-    for (const notice of found.notices) set(notice, {
-      'box-sizing':'border-box', 'display':'block', 'position':'relative', 'left':'auto', 'right':'auto',
-      'width':found.root.contains(notice)?'100%':resultWidth, 'max-width':'100%', 'min-width':'0',
-      'margin':'0 auto var(--sce-gap)', 'padding':'0', 'height':'auto', 'min-height':'0', 'float':'none', 'grid-column':'1 / -1',
-      'font-size':'var(--sce-font-size)', 'line-height':'1.6', 'color':'var(--sce-text)'
-    });
+    for (const notice of found.notices) {
+      set(notice, {
+        'box-sizing':'border-box', 'display':'block', 'position':'relative', 'left':'auto', 'right':'auto',
+        'width':found.root.contains(notice)?'100%':resultWidth, 'max-width':'100%', 'min-width':'0',
+        'margin':'0 auto var(--sce-gap)', 'padding':'0', 'height':'auto', 'min-height':'0', 'float':'none', 'grid-column':'1 / -1',
+        'font-size':'var(--sce-font-size)', 'line-height':'1.6', 'color':'var(--sce-text)'
+      });
+      // The area chooser has its own nested padding and a negative outer margin.
+      // Keep its native dialogs and menus out of the layout normalization.
+      const row = notice.id === 'oFNiHe' ? notice.querySelector('.vqkKIe') : null;
+      if (!row) continue;
+      for (let frame=row.parentElement;frame&&frame!==notice;frame=frame.parentElement) set(frame, {
+        'box-sizing':'border-box', 'width':'100%', 'max-width':'100%', 'min-width':'0',
+        'margin':'0', 'padding':'0', 'height':'auto', 'min-height':'0'
+      });
+      set(row, {
+        'box-sizing':'border-box', 'display':'flex', 'flex-wrap':'wrap', 'align-items':'center',
+        'column-gap':'6px', 'row-gap':'4px', 'width':'100%', 'min-width':'0', 'max-width':'100%',
+        'margin':'0', 'padding':'0', 'height':'auto', 'min-height':'32px',
+        'font-size':'min(var(--sce-font-size), 14px)', 'line-height':'1.5', 'color':'var(--sce-muted)'
+      });
+      const heading = row.querySelector('[role="heading"],h2,h3');
+      set(heading, { 'min-width':'0', 'max-width':'100%', 'margin':'0', 'font-size':'inherit', 'line-height':'inherit', 'color':'var(--sce-text)', 'white-space':'normal', 'overflow-wrap':'anywhere' });
+      for (const text of heading?.querySelectorAll('span,strong,b') || []) set(text, { 'color':'inherit', 'font-size':'inherit', 'white-space':'inherit' });
+      for (const control of row.querySelectorAll('a.N5az4b')) {
+        if (control.closest('dialog,[role="dialog"],[role="menu"]')) continue;
+        set(control, { 'display':'inline-flex', 'align-items':'center', 'min-height':'32px', 'padding':'4px 0', 'font-size':'inherit', 'line-height':'inherit', 'color':'var(--sce-accent)' });
+        for (const text of control.querySelectorAll('span')) set(text, { 'color':'inherit', 'font-size':'inherit', 'line-height':'inherit' });
+      }
+      const more = row.querySelector(':scope > .R0cdZ');
+      const trigger = more?.querySelector('a[role="button"]');
+      if (trigger) {
+        set(more, { 'display':'flex', 'align-items':'center', 'width':'32px', 'height':'32px', 'padding':'0', 'margin':'0' });
+        set(trigger, { 'box-sizing':'border-box', 'display':'flex', 'align-items':'center', 'justify-content':'center', 'position':'relative', 'width':'32px', 'height':'32px', 'padding':'0', 'margin':'0', 'color':'var(--sce-muted)' });
+        for (const icon of trigger.children) set(icon, { 'display':'flex', 'align-items':'center', 'justify-content':'center', 'position':'static', 'width':'18px', 'height':'18px', 'padding':'0', 'margin':'0', 'color':'inherit' });
+      }
+    }
     for (const layout of found.videoLayouts) {
       for (const frame of layout.frames) set(frame, {'box-sizing':'border-box','width':'100%','min-width':'0','max-width':'100%','margin-left':'0','margin-right':'0','padding-left':'0','padding-right':'0'});
       for (const frame of layout.textFrames) set(frame, {'box-sizing':'border-box','width':'100%','max-width':'100%','min-width':'0','height':'auto','min-height':'0','max-height':'none','white-space':'normal','-webkit-line-clamp':'unset'});

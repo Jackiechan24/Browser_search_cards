@@ -1,13 +1,14 @@
 {
   "name": "search-cards-extension",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "private": true,
   "description": "Local Chrome MV3 search result card extension",
   "scripts": {
-    "test": "node tests/google-modules.cjs && node tests/smoke.cjs",
+    "test": "node tests/google-modules.cjs && node tests/google-location.cjs && node tests/smoke.cjs",
     "test:google-modules": "node tests/google-modules.cjs",
     "test:smoke": "node tests/smoke.cjs",
-    "test:ai-replay": "node tests/google-ai-replay.cjs"
+    "test:ai-replay": "node tests/google-ai-replay.cjs",
+    "test:location": "node tests/google-location.cjs"
   },
   "devDependencies": {
     "puppeteer-core": "24.43.1"

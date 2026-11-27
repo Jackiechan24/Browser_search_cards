@@ -93,7 +93,7 @@
   }
   function googleNotices(scope, root) {
     if (!scope) return [];
-    return pruneNested([...scope.querySelectorAll('#fprsl,#fprs,#topstuff .spell')]
+    return pruneNested([...scope.querySelectorAll('#fprsl,#fprs,#topstuff .spell,#oFNiHe')]
       .filter(node => !node.contains(root) && !node.closest('#rhs,dialog,[role="dialog"]')));
   }
   function googleCards(root, special = []) {

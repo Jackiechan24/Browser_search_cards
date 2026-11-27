@@ -8,7 +8,7 @@ function check(v,msg){assert.ok(v,msg);checks++}
  try{
   const popup=await browser.newPage();await popup.goto('chrome-extension://cijgojbjgkmaebpaabgifndhdoafphpn/popup/popup.html');
   const ui=await popup.evaluate(()=>({version:chrome.runtime.getManifest().version,selects:document.querySelectorAll('select').length,labels:document.body.innerText,permissions:chrome.runtime.getManifest().permissions,logo:[...document.querySelectorAll('.engine-logo')].map(n=>({w:n.getBoundingClientRect().width,h:n.getBoundingClientRect().height}))}));
-  check(ui.version==='0.2.7','MV3 popup loads new version');check(ui.selects===0,'segmented UI preserved');check(ui.labels.includes('单列居中')&&ui.labels.includes('双列居中'),'centered layout controls preserved');check(JSON.stringify(ui.permissions)==='["storage","activeTab"]','permissions unchanged');
+  check(ui.version==='0.2.8','MV3 popup loads new version');check(ui.selects===0,'segmented UI preserved');check(ui.labels.includes('单列居中')&&ui.labels.includes('双列居中'),'centered layout controls preserved');check(JSON.stringify(ui.permissions)==='["storage","activeTab"]','permissions unchanged');
   await popup.evaluate(async()=>{const s=SearchCardsSettings.defaults();s.engines.google.hideAI=true;await chrome.storage.local.set({searchCardsSettings:s})});
   await popup.reload();check(await popup.evaluate(async()=>{const s=await chrome.storage.local.get('searchCardsSettings');return s.searchCardsSettings.engines.google.hideAI}),'real MV3 storage persists preference');
   console.log('MV3 popup',JSON.stringify({version:ui.version,permissions:ui.permissions}));
@@ -32,7 +32,7 @@ function check(v,msg){assert.ok(v,msg);checks++}
    await page.evaluate(()=>{
     const original=SearchCardsSettings;window.SearchCardsSettings={...original,engineFromUrl:()=> 'baidu',pageIsEligible:()=>true};
     window.prefs=original.defaults();Object.assign(prefs.engines.baidu,{width:1220,layout:'double'});let changed;
-    window.chrome={runtime:{getManifest:()=>({version:'0.2.7'}),onMessage:{addListener(){},removeListener(){}}},storage:{local:{get:async()=>({searchCardsSettings:prefs})},onChanged:{addListener(fn){changed=fn},removeListener(){}}}};
+    window.chrome={runtime:{getManifest:()=>({version:'0.2.8'}),onMessage:{addListener(){},removeListener(){}}},storage:{local:{get:async()=>({searchCardsSettings:prefs})},onChanged:{addListener(fn){changed=fn},removeListener(){}}}};
     window.changePrefs=patch=>{Object.assign(prefs.engines.baidu,patch);changed({searchCardsSettings:{newValue:prefs}},'local')};
    });
    await page.addScriptTag({path:path.join(base,'content/adapters.js')});

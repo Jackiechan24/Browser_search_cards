@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "搜索卡片 · Search Cards",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "description": "自定义百度和 Google 网页搜索结果的卡片布局、宽度、间距、字体和配色。所有设置保存在本地。",
   "minimum_chrome_version": "111",
   "permissions": [
