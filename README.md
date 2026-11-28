@@ -2,7 +2,7 @@
 
 为百度和 Google 的桌面端网页搜索结果提供可自定义的卡片布局。基于 Chrome Manifest V3，使用原生 JavaScript、CSS 和 HTML，无第三方运行时依赖。
 
-当前版本：**0.2.8**。历史更新见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本：**0.2.9**。历史更新见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 功能
 
@@ -73,7 +73,8 @@ PUPPETEER_EXECUTABLE_PATH=/path/to/chrome npm test
 
 | 命令 | 检查内容 |
 | --- | --- |
-| npm test | Google 模块、地区提示布局回归，以及 MV3 弹窗、权限和设置存储检查 |
+| npm test | Google 模块、地区提示、百度新闻图文布局回归，以及 MV3 弹窗、权限和设置存储检查 |
+| npm run test:baidu-news -- /path/to/baidu.html | 使用本地百度保存页回放新闻组合卡片的图文间距、长内容和窄屏布局 |
 | npm run test:location -- /path/to/google.html | 使用本地 Google 保存页回放顶部地区提示 |
 | npm run test:ai-replay -- /path/to/google.html | 使用本地保存的 Google 故障页回放 |
 | npm run test:smoke -- /path/to/baidu.html | 附加本地百度保存页的商品与相关搜索回放 |
@@ -88,7 +89,7 @@ PUPPETEER_EXECUTABLE_PATH=/path/to/chrome npm test
 pwsh -File ./build.ps1
 ~~~
 
-默认在仓库的父目录生成 search-cards-0.2.8.zip 和 search-cards-0.2.8-source.zip。可通过 -OutputDirectory 指定输出目录。运行包只包含 16 个必要文件；源码包额外包含测试、截图、说明和打包脚本。
+默认在仓库的父目录生成 search-cards-0.2.9.zip 和 search-cards-0.2.9-source.zip。可通过 -OutputDirectory 指定输出目录。运行包只包含 16 个必要文件；源码包额外包含测试、截图、说明和打包脚本。
 
 ## 隐私与权限
 

@@ -439,3 +439,7 @@ html[data-sce-active="true"] [data-sce-video-module] { color: var(--sce-text); f
 html[data-sce-active="true"] [data-sce-video-module] :is(h2,[role="heading"][aria-level="2"]) { margin: 0 0 8px !important; padding: 0 !important; }
 html[data-sce-active="true"] [data-sce-video-row] img { max-width: 100%; object-fit: contain; }
 html[data-sce-active="true"] [data-sce-video-row] :is(p,.VwiC3b,.Uroaid) { color: var(--sce-text); font-size: var(--sce-font-size); line-height: 1.65; white-space: normal !important; -webkit-line-clamp: unset !important; max-height: none !important; }
+
+/* Native proportional gutters must not consume the news item's image/text grid. */
+html[data-sce-active="true"] [data-sce-news-row]::before,
+html[data-sce-active="true"] [data-sce-news-row]::after { display: none !important; content: none !important; }

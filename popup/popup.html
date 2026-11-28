@@ -57,12 +57,14 @@
           <div><h2 class="section-label">布局与间距</h2><p class="section-hint">控制结果区宽度与卡片密度</p></div>
         </div>
         <div class="field"><span class="field-label" id="layout-label">结果布局</span><div class="segmented" id="layout" role="group" aria-labelledby="layout-label" data-value="single"><button type="button" data-value="single" aria-pressed="true">单列居中</button><button type="button" data-value="double" aria-pressed="false">双列居中</button></div></div>
-        <div class="range-field"><label for="width">内容宽度 <output for="width" id="width-value"></output></label><input id="width" type="range" min="640" max="1600" step="20"></div>
+        <div class="range-pair">
+          <div class="range-field"><label for="width">内容宽度 <output for="width" id="width-value"></output></label><input id="width" type="range" min="640" max="1600" step="20"></div>
+          <div class="range-field"><label for="radius">圆角大小 <output for="radius" id="radius-value"></output></label><input id="radius" type="range" min="0" max="28" step="1"></div>
+        </div>
         <div class="range-pair">
           <div class="range-field"><label for="gap">卡片间距 <output for="gap" id="gap-value"></output></label><input id="gap" type="range" min="8" max="48" step="1"></div>
           <div class="range-field"><label for="padding">卡片内边距 <output for="padding" id="padding-value"></output></label><input id="padding" type="range" min="12" max="36" step="1"></div>
         </div>
-        <div class="range-field"><label for="radius">圆角大小 <output for="radius" id="radius-value"></output></label><input id="radius" type="range" min="0" max="28" step="1"></div>
       </section>
       <section class="settings-card">
         <div class="card-heading">

@@ -335,6 +335,17 @@
       if (layout.list) set(layout.list, { 'display':'grid', 'grid-template-columns':resultBox.width < 560?'minmax(0,1fr)':'repeat(2,minmax(0,1fr))', 'gap':'12px', 'width':'100%', 'max-width':'100%', 'min-width':'0', 'padding':'0', 'margin':'12px 0 0' });
       for (const link of layout.links) set(link, { 'display':'flex', 'align-items':'center', 'box-sizing':'border-box', 'width':'100%', 'min-width':'0', 'height':'auto', 'min-height':'44px', 'max-width':'100%', 'margin':'0', 'padding':'12px 16px', 'float':'none', 'border':'1px solid var(--sce-border)', 'border-radius':'10px', 'background':'var(--sce-background)', 'white-space':'normal', 'overflow-wrap':'anywhere', 'text-decoration':'none' });
     }
+    for (const row of found.newsRows) {
+      set(row, { 'display':'block', 'box-sizing':'border-box', 'width':'100%', 'max-width':'100%', 'min-width':'0', 'height':'auto', 'min-height':'0', 'margin':'0 0 16px', 'padding':'0' });
+      for (const column of row.children) set(column, { 'display':'flex', 'flex-direction':'column', 'gap':'8px', 'box-sizing':'border-box', 'width':'100%', 'max-width':'100%', 'min-width':'0', 'height':'auto', 'min-height':'0', 'padding':'0', 'margin':'0', 'float':'none' });
+      for (const link of row.querySelectorAll('a[class*="main-link-block_"]')) set(link, { 'display':'block', 'box-sizing':'border-box', 'width':'100%', 'min-width':'0', 'max-width':'100%', 'height':'auto', 'margin':'0', 'padding':'0' });
+      for (const copy of row.querySelectorAll('h3,p')) set(copy, { 'display':'block', 'box-sizing':'border-box', 'width':'100%', 'min-width':'0', 'max-width':'100%', 'height':'auto', 'min-height':'0', 'max-height':'none', 'margin':'0', 'padding':'0', 'white-space':'normal', 'overflow-wrap':'anywhere', 'overflow':'visible', 'text-overflow':'clip', '-webkit-line-clamp':'unset', 'line-height':copy.tagName==='H3'?'1.45':'1.75' });
+      for (const copy of row.querySelectorAll('p')) set(copy, { 'margin-top':'6px' });
+      for (const source of row.querySelectorAll('a[class*="source_"]')) {
+        set(source, { 'display':'flex', 'align-items':'center', 'gap':'4px', 'height':'auto', 'min-height':'20px', 'line-height':'1.5', 'margin':'0', 'padding':'0' });
+        for (let frame=source.parentElement;frame&&frame.parentElement!==row;frame=frame.parentElement) set(frame, { 'height':'auto', 'min-height':'20px', 'max-height':'none', 'margin':'0', 'padding':'0' });
+      }
+    }
     for (const layout of found.mediaLayouts) {
       const box = layout.card.getBoundingClientRect(), padding = parseFloat(getComputedStyle(layout.card).paddingLeft);
       const width = Math.min(128, Math.max(80, (box.width - 2*padding)*.24));
@@ -345,6 +356,7 @@
       set(layout.title, { 'margin':'0', 'padding':'0' });
       set(layout.media, { 'display':'block', 'position':'relative', 'grid-column':'1', 'grid-row':'1 / span '+rows, 'top':'auto', 'bottom':'auto', 'left':'auto', 'right':'auto', 'order':'0', 'width':'100%', 'max-width':'100%', 'min-width':'0', 'height':'auto', 'min-height':'0', 'margin':'0', 'padding':'0', 'float':'none', 'align-self':'start', 'box-sizing':'border-box' });
       for (const frame of layout.imageFrames) set(frame, { 'display':'block', 'box-sizing':'border-box', 'width':'100%', 'max-width':'100%', 'min-width':'0', 'height':'auto', 'min-height':'0', 'max-height':'none', 'padding':'0', 'margin':'0', 'aspect-ratio':'auto', 'position':'relative', 'top':'auto', 'bottom':'auto', 'left':'auto', 'right':'auto', 'float':'none' });
+      for (const layer of layout.imageLayers) set(layer, { 'display':'none' });
       set(layout.image, { 'display':'block', 'position':'static', 'width':'100%', 'max-width':'100%', 'height':'auto', 'max-height':'144px', 'object-fit':'contain', 'transform':'none', 'margin':'0', 'border-radius':'8px' });
     }
     for (const product of found.products) {
@@ -653,6 +665,7 @@
     found.translations.forEach(node=>mark(next,node,'translation'));
     found.related.forEach(node=>mark(next,node,'related'));
     found.relatedLayouts.forEach(layout=>layout.links.forEach(node=>mark(next,node,'related-link')));
+    found.newsRows.forEach(node=>mark(next,node,'news-row'));
     found.mediaLayouts.forEach(layout=>{mark(next,layout.card,'media-card');mark(next,layout.media,'media');mark(next,layout.image,'media-image');layout.items.forEach(node=>mark(next,node,'media-content'));});
     found.suppressedPreviews.forEach(node=>mark(next,node,'suppressed-preview'));
     found.suppressedBadges.forEach(node=>mark(next,node,'suppressed-badge'));

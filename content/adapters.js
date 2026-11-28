@@ -259,8 +259,15 @@
       (img.style.position === 'absolute' && parseFloat(img.style.marginInlineStart) < 0 && img.closest('a') && !img.closest('a').querySelector('h3') && !img.closest('a').textContent.trim());
   }
   function visiblePhoto(img) {
+    if (img.closest('g-scrolling-carousel,[role="listbox"],[hidden]') || img.complete && !img.naturalWidth) return false;
     const r = img.getBoundingClientRect();
-    return r.width >= 60 && r.height >= 40 && (!img.complete || img.naturalWidth > 0) && !img.closest('g-scrolling-carousel,[role="listbox"]');
+    if (r.width >= 60 && r.height >= 40) return true;
+    // Baidu paints some photos as backgrounds and hides the matching decoded img.
+    const shell = img.closest('.cos-image');
+    const paint = shell?.querySelector('.cos-image-background');
+    if (!paint || !img.complete || !img.naturalWidth || getComputedStyle(paint).backgroundImage === 'none') return false;
+    const box = paint.getBoundingClientRect();
+    return box.width >= 60 && box.height >= 40 && getComputedStyle(shell).visibility !== 'hidden';
   }
   function mediaParts(cards, ai) {
     const layouts = [], suppressedPreviews = new Set(), suppressedBadges = new Set();
@@ -305,7 +312,8 @@
       const items = [...new Set([card,...frames].flatMap(n => [...n.children]))].filter(n => n !== media && !frames.has(n) && !IGNORE.has(n.tagName) && !n.matches('.bNg8Rb,[aria-hidden="true"]'));
       const imageFrames = [];
       for (let n = image.parentElement; n && n !== media; n = n.parentElement) imageFrames.push(n);
-      layouts.push({ card, media, image, frames: [...frames], items, imageFrames, title });
+      const imageLayers = [...(image.closest('.cos-image')?.querySelectorAll('.cos-image-background') || [])];
+      layouts.push({ card, media, image, frames: [...frames], items, imageFrames, imageLayers, title });
     }
     return { layouts, suppressedPreviews, suppressedBadges };
   }
@@ -448,7 +456,9 @@
     auxiliary.contents = auxiliary.contents.filter(n => !related.some(card => card.contains(n)));
     const relatedLayouts = relatedParts(related);
     // Semantic overview containers may contain reference cards with ordinary h3 titles.
-    const { layouts: mediaLayouts, suppressedPreviews, suppressedBadges } = mediaParts(cards, ai);
+    const newsRows = engine === 'baidu' ? cards.filter(card => card.matches('[tpl="rel_base_realtime"]')).flatMap(card =>
+      [...card.querySelectorAll('.cos-row')].filter(row => row.querySelectorAll('h3').length === 1 && hasHttpLink(row.querySelector('h3')))) : [];
+    const { layouts: mediaLayouts, suppressedPreviews, suppressedBadges } = mediaParts([...cards, ...newsRows], ai);
     const sources = sourceParts(engine, cards, ai);
     const expanded = expandedContent(engine, cards, ai);
     const frames = new Set();
@@ -459,7 +469,7 @@
         parent = parent.parentElement;
       }
     }
-    return { root, stage, scope, cards, sidebars, lanes, extras, ai, notices, videos, videoLayouts, frames, auxiliary, features, products, translations, translationFrames, related, relatedLayouts, mediaLayouts, suppressedPreviews, suppressedBadges, sources, expanded, featureFrames, entities, entityFrames, entityGrids, entityShells, aiFlows, aiControls, pageTools, header, bodies, previews };
+    return { root, stage, scope, cards, sidebars, lanes, extras, ai, notices, videos, videoLayouts, frames, auxiliary, features, products, translations, translationFrames, related, relatedLayouts, newsRows, mediaLayouts, suppressedPreviews, suppressedBadges, sources, expanded, featureFrames, entities, entityFrames, entityGrids, entityShells, aiFlows, aiControls, pageTools, header, bodies, previews };
   }
   function layoutGroups(root, cards) {
     const groups = new Set();
