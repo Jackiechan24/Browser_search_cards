@@ -21,7 +21,7 @@ function check(value, message){assert.ok(value,message);checks++;}
  await page.evaluate(()=>{
   window.originalSettings=SearchCardsSettings;window.SearchCardsSettings={...originalSettings,engineFromUrl:()=> 'google',pageIsEligible:()=>true};
   window.prefs=SearchCardsSettings.defaults();Object.assign(prefs.engines.google,{width:1220,padding:20,hideAI:true});
-  let changed;window.chrome={runtime:{getManifest:()=>({version:'0.2.9'}),onMessage:{addListener(){},removeListener(){}}},storage:{local:{get:async()=>({searchCardsSettings:prefs})},onChanged:{addListener(fn){changed=fn},removeListener(){}}}};
+  let changed;window.chrome={runtime:{getManifest:()=>({version:'0.2.10'}),onMessage:{addListener(){},removeListener(){}}},storage:{local:{get:async()=>({searchCardsSettings:prefs})},onChanged:{addListener(fn){changed=fn},removeListener(){}}}};
   window.changePrefs=(patch)=>{Object.assign(prefs.engines.google,patch);changed({searchCardsSettings:{newValue:prefs}},'local')};
   window.counters={expand:0,correction:0,video:0};document.querySelector('#expand').onclick=()=>{counters.expand++;document.querySelector('#expand').setAttribute('aria-expanded','true');document.querySelector('.answer-clip').style.height='auto'};
   document.querySelector('#correction').onclick=e=>{e.preventDefault();counters.correction++};document.querySelector('#view-all').onclick=e=>{e.preventDefault();counters.video++};

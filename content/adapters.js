@@ -456,9 +456,12 @@
     auxiliary.contents = auxiliary.contents.filter(n => !related.some(card => card.contains(n)));
     const relatedLayouts = relatedParts(related);
     // Semantic overview containers may contain reference cards with ordinary h3 titles.
-    const newsRows = engine === 'baidu' ? cards.filter(card => card.matches('[tpl="rel_base_realtime"]')).flatMap(card =>
-      [...card.querySelectorAll('.cos-row')].filter(row => row.querySelectorAll('h3').length === 1 && hasHttpLink(row.querySelector('h3')))) : [];
-    const { layouts: mediaLayouts, suppressedPreviews, suppressedBadges } = mediaParts([...cards, ...newsRows], ai);
+    const newsCards = engine === 'baidu' ? cards.filter(card => card.matches('[tpl="rel_base_realtime"]')) : [];
+    const newsRows = newsCards.flatMap(card =>
+      [...card.querySelectorAll('.cos-row')].filter(row => row.querySelectorAll('h3').length === 1 && hasHttpLink(row.querySelector('h3'))));
+    // A news group owns several entries even when only one of them has a photo.
+    // Lay out each entry; applying the same image grid to its ancestor collapses the text column.
+    const { layouts: mediaLayouts, suppressedPreviews, suppressedBadges } = mediaParts([...cards.filter(card => !newsCards.includes(card)), ...newsRows], ai);
     const sources = sourceParts(engine, cards, ai);
     const expanded = expandedContent(engine, cards, ai);
     const frames = new Set();
